@@ -21,19 +21,26 @@ hl.bind(mainMod.. " + E", hl.dsp.exec_cmd(ha.vars.default.apps.fileExplorer))
 -- Open Web Browser (zen by default)
 hl.bind(mainMod.. " + B", hl.dsp.exec_cmd(ha.vars.default.apps.webBrowser))
 
--- Open App Launcher/Menu (rofi by default)
+-- Open App Launcher/Menu (hyprlauncher by default)
 hl.bind(mainMod.. " + D", hl.dsp.exec_cmd(ha.vars.default.apps.appLauncher))
+
+-- Open Theme Manager
+hl.bind(mainMod.. " + ".. sideMod1.. " + T", hl.dsp.exec_cmd(ha.vars.default.startup.statusBar.. " ipc call theme togglePopup"))
 
 -- Open Screenshot App (hyprcapture by default)
 hl.bind("Print", function()
-    hl.plugin.hyprcapture.open("window")
+    hl.plugin.hyprcapture.open("window", {save = false, clipboard = true})
+end)
+hl.bind(sideMod1.. " + Print", function()
+    hl.plugin.hyprcapture.open("window", {save = true, clipboard = false})
 end)
 
 -- Open Music Player (audacious by default)
 hl.bind(mainMod.. "+ A", hl.dsp.exec_cmd(ha.vars.default.apps.musicPlayer))
 
--- Open Clipboard
+-- Open Clipboard, Clear clipboard
 hl.bind(mainMod.. " + V", hl.dsp.exec_cmd("cliphist list | hyprlauncher -m | cliphist decode | wl-copy"))
+hl.bind(mainMod.. " + ".. sideMod1.. " + ".. sideMod2.. " + Delete", hl.dsp.exec_cmd("cliphist wipe")) -- TODO: add notification or sfx for feedback to user
 
 -- Enable blue light filter (hyprsunset by default)
 -- hl.bind(mainMod.. " + ".. sideMod1.. " + S", hl.dsp.exec_cmd("hyprsunset"))
@@ -98,14 +105,13 @@ hl.bind(mainMod.. " + mouse:272", hl.dsp.window.drag(),   {mouse = true})
 hl.bind(mainMod.. " + mouse:273", hl.dsp.window.resize(), {mouse = true})
 
 -- Laptop + Old keyboard functionality
-hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), {locked = true, repeating = true})
+hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 2 @DEFAULT_AUDIO_SINK@ 5%+"), {locked = true, repeating = true})
 hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),      {locked = true, repeating = true})
 hl.bind("XF86AudioMute",        hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),     {locked = true, repeating = true})
 hl.bind("XF86AudioMicMute",     hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),   {locked = true, repeating = true})
 hl.bind("XF86MonBrightnessUp",  hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"),                  {locked = true, repeating = true})
 hl.bind("XF86MonBrightnessDown",hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"),                  {locked = true, repeating = true})
 
--- Requires playerctl
 hl.bind("XF86AudioNext",  hl.dsp.exec_cmd("playerctl next"),       {locked = true})
 hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), {locked = true})
 hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd("playerctl play-pause"), {locked = true})
@@ -116,3 +122,6 @@ hl.gesture({
     direction = "horizontal",
     action = "workspace"
 })
+
+-- Locking functionality (will be changed later)
+hl.bind(sideMod2.. " + ".. sideMod3.. " + P", hl.dsp.exec_cmd("wlogout"))

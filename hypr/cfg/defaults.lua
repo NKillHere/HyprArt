@@ -21,19 +21,29 @@ hl.config({
     }
 })
 
+-- Custom Configuration locations
+ha.vars.cfg = {
+    apps = {
+        foot = ha.vars.bottompath.. "/apps/foot/cfg.ini"
+    };
+    utils = {
+        hyprlock = ha.vars.bottompath.. "/cfg/utils/hyprlock.conf";
+    }
+}
+
 -- Default Apps
 ha.vars.default = {
     apps = {
-        terminal = "foot -c ".. ha.vars.bottompath.. "/apps/foot/cfg.ini", -- foot by default
+        terminal = "foot -c ".. ha.vars.cfg.apps.foot , -- foot by default
         fileExplorer = "dbus-launch thunar", -- thunar by default, dbus-launch is there for gvfs support
         appLauncher = "hyprlauncher", -- rofi by default, will be changed to hyprlauncher whenever they add it as an official package in artix repos
-        webBrowser = "flatpak run app.zen_browser.zen", -- zen on flatpak by default, you can change this to the AUR version, but it has systemd as a dependency, so I suggest not to.
+        webBrowser = "gtk-launch app.zen_browser.zen", -- zen on flatpak by default, you can change this to the AUR version, but it has systemd as a dependency, so I suggest not to.
         musicPlayer = "audacious"
     },
     startup = {
         wallpaperDaemon = "hyprpaper",
         wallpaper = "hyprpaper -c ".. ha.vars.bottompath.. "/visuals/cache/selected_wallpaper.conf",
-        statusBar = "quickshell -c nova"
+        statusBar = "qs"
     },
-    discord = "vesktop" -- vesktop by Default, you need to change it to com\.[organisation]\.[app] for the flatpak version as it is used for global app keybinds.
+    discord = "vesktop"; -- vesktop by Default, you need to change it to com\.[organisation]\.[app] for the flatpak version as it is used for global app keybinds.
 }
