@@ -2,40 +2,39 @@
 -- can be customized to one's liking. For more information on how to configure, it is
 -- highly recommended to look at the wiki -> https://wiki.hypr.land/Configuring/Start/
 require("utils")
-
 -- Function calling table layout
 
 ha = {
     vars = {
-        bottompath = "$HOME/.config/hypr/HyprArt"
+        bottompath = "$HOME/.config/hypr"
     },
     funcs = {}
 }
 
 --- Default Apps
 
-prequire("cfg/defaults")
-
-
---- Autostarting Apps
-
-prequire("cfg/start-up")
-
---- Monitors
-
--- See https://wiki.hypr.land/Configuring/Basics/Monitors/
-prequire("cfg/monitors")
-
-
---- Input + Hotkeys (go to the cfg -> input.lua to change)
-prequire("cfg/input")
+prequire("./cfg/defaults")
 
 
 --- Environment Variables
 -- contains configuration for some mundane yet useful things
 -- such as monitor settings and cursor config
 
-prequire("envariables/cursor")
+prequire("./envariables")
+
+
+--- Autostarting Apps
+
+prequire("./cfg/start-up")
+
+--- Monitors
+
+-- See https://wiki.hypr.land/Configuring/Basics/Monitors/
+prequire("./cfg/monitors")
+
+
+--- Input + Hotkeys (go to the cfg -> input.lua to change)
+prequire("./cfg/input")
 
 
 --- Access Control
@@ -45,11 +44,11 @@ prequire("envariables/cursor")
 -- Please note permission changes here require a Hyprland restart and are not applied on-the-fly
 -- for security reasons
 
-prequire("cfg/permissions")
+prequire("./cfg/permissions")
 
 -- Visual Work (includes misc because it has wallpaper works)
 
-prequire("visuals/vmaster")
+prequire("./visuals/vmaster")
 
 -- Per-device configs go here
 -- See https://wiki.hypr.land/Configuring/Advanced-and-Cool/Devices/ for more
